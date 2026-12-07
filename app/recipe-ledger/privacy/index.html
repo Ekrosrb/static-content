@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy &middot; Recipe Ledger</title>
+<meta name="description" content="Privacy policy for the Recipe Ledger Android app and this website.">
+<link rel="alternate" hreflang="uk" href="https://ekros.org/app/recipe-ledger/uk/privacy/">
+<link rel="alternate" hreflang="en" href="https://ekros.org/app/recipe-ledger/privacy/">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<div class="top"><a class="brand" href="/app/recipe-ledger/">Recipe Ledger</a><span class="lang" aria-label="Language"><span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/privacy/" hreflang="uk" lang="uk">UK</a></span></div>
+<nav aria-label="Main"><ul><li><a href="/app/recipe-ledger/">Home</a></li><li><a href="/app/recipe-ledger/privacy/" aria-current="page">Privacy</a></li><li><a href="/app/recipe-ledger/terms/">Terms</a></li><li><a href="/app/recipe-ledger/delete-data/">Delete data</a></li><li><a href="/app/recipe-ledger/responsibility/">Responsibility</a></li><li><a href="/app/recipe-ledger/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Privacy policy</h1>
+<p class="meta">Recipe Ledger &middot; effective 7 December 2026</p>
+<div class="note" role="note"><p><strong>Status:</strong> Shared libraries are in development and not yet in the released app. This page describes how they will work.</p></div>
+<p>This policy covers the Android app <strong>Recipe Ledger</strong> and this website. The shared-library parts are marked below.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Personal use needs no account and no internet. The released app (1.4.0) has no internet permission and sends nothing anywhere.</li>
+<li>No ads, no analytics, no tracking.</li>
+<li>Shared libraries are optional. Their data lives in a Firebase project run by the library admin, not by the developer.</li>
+<li>The developer has no servers, receives no data, and sells nothing.</li>
+</ul>
+<h2 id="personal">Personal use (My library)</h2>
+<p>Your recipes, ingredients, photos and settings stay on your phone. The app has no account and does not send them anywhere. You can delete them in the app or by uninstalling it.</p>
+<h2 id="backup">Android backup</h2>
+<p>If you have Android backup turned on, Android's own backup (provided by Google) may include the app's database and settings. Cloud backup is used only when end-to-end encrypted backup is available; photos are included only in a device-to-device transfer. You control this in your Android settings. The developer does not receive these backups.</p>
+<h2 id="shared">Shared libraries</h2>
+<div class="note" role="note"><p><strong>Status:</strong> Shared libraries are in development and not yet in the released app. This section describes how they will work.</p></div>
+<p>A shared library is optional and off by default. It lets people share recipes and ingredients, with the roles admin, editor and viewer. Each library is stored in a Firebase (Google Cloud) project that the library admin creates, pays for (usually $0 for a family) and controls, using a public open-source setup guide. The developer runs no server and has no access to it.</p>
+<p>Every member's phone keeps a full copy of the library. Sync is started by the phone: it checks whether anything changed when the app opens. People join by a QR code from an admin.</p>
+<h2 id="google">Google sign-in data</h2>
+<p>Google sign-in is used only to create, join or restore a library. Google puts your account id, email, name and photo in a signed token. The app sends that token only to the library admin's server (a function in the admin's project), never to the developer. The published server code checks the token and keeps only a pseudonymous id, derived from your Google account id with a secret key of that project. It drops your email, name and photo.</p>
+<p>The requested scopes are openid, email and profile. Nothing else is read from your Google account.</p>
+<p>The developer's own Google Cloud project only registers the app with Google for sign-in. The developer does not receive your token or any library data.</p>
+<p><strong>Use of Google user data is limited to signing in to a library, and Recipe Ledger's use and transfer of information received from Google APIs complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+<h2 id="storage">What library storage holds</h2>
+<ul>
+<li>In clear: the pseudonymous id, your role, device ids, change times and sizes.</li>
+<li>Encrypted on your phone before upload: recipes, ingredients, photos, the library name and the display name you choose.</li>
+</ul>
+<h2 id="encryption">Encryption and who can read it</h2>
+<p>Content is encrypted on your phone with AES-256-GCM using the library's key. The key is kept (wrapped) in the same project. So the library admin, and anyone who controls that project, can read everything. Someone who only gets the database (an export, a backup or a read-only account) cannot.</p>
+<p>Libraries are <strong>not</strong> end-to-end encrypted. Google also encrypts data at rest. Current members can read the library by design.</p>
+<h2 id="services">Google services on the phone</h2>
+<p>Shared libraries use Google sign-in on the phone. Scanning a QR code inside the app (planned for later) will use the Google Play services code scanner (ML Kit), which may send diagnostics to Google. Personal use does not need either.</p>
+<h2 id="developer">The developer</h2>
+<p>The developer (Ekrosrb) runs no servers for the app, uses no analytics, shows no ads, sells nothing and receives none of your data.</p>
+<h2 id="website">This website</h2>
+<p>This site is static and hosted on GitHub Pages; DNS is at Cloudflare. It sets no cookies and runs no scripts or analytics. GitHub may log visitors' IP addresses for security and operation, as described in GitHub's privacy statement.</p>
+<p>The QR landing page keeps the part of a link after <code>#</code> on your device; browsers do not send it to the website.</p>
+<h2 id="retention">Retention and deletion</h2>
+<p>Personal data lives on your phone until you delete it. Shared-library data lives in the library admin's project until it is deleted there. The developer holds no data and cannot delete anything for you. How to delete it all: <a href="/app/recipe-ledger/delete-data/">Delete your data</a>.</p>
+<h2 id="children">Children</h2>
+<p>Recipe Ledger is not directed at children under 13.</p>
+<h2 id="changes">Changes</h2>
+<p>Effective date: 7 December 2026. If this policy changes, the new version is published here and the date and the list below are updated.</p>
+<ul>
+<li>7 December 2026: first version.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:support@ekros.org">support@ekros.org</a>. See <a href="/app/recipe-ledger/contact/">Contact</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+&copy; 2026 Ekrosrb &middot; <a href="mailto:support@ekros.org">support@ekros.org</a> &middot; <span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/privacy/" hreflang="uk" lang="uk">UK</a>
+</div></footer>
+</body>
+</html>

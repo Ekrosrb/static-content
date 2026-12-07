@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відповідальність &middot; Recipe Ledger</title>
+<meta name="description" content="Хто за що відповідає у спільній бібліотеці Recipe Ledger: розробник, адміністратор бібліотеки, учасник.">
+<link rel="alternate" hreflang="en" href="https://ekros.org/app/recipe-ledger/responsibility/">
+<link rel="alternate" hreflang="uk" href="https://ekros.org/app/recipe-ledger/uk/responsibility/">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="site"><div class="wrap">
+<div class="top"><a class="brand" href="/app/recipe-ledger/uk/">Recipe Ledger</a><span class="lang" aria-label="Мова"><a href="/app/recipe-ledger/responsibility/" hreflang="en" lang="en">EN</a> <span aria-current="true">UK</span></span></div>
+<nav aria-label="Основна навігація"><ul><li><a href="/app/recipe-ledger/uk/">Головна</a></li><li><a href="/app/recipe-ledger/uk/privacy/">Конфіденційність</a></li><li><a href="/app/recipe-ledger/uk/terms/">Умови</a></li><li><a href="/app/recipe-ledger/uk/delete-data/">Видалення даних</a></li><li><a href="/app/recipe-ledger/uk/responsibility/" aria-current="page">Відповідальність</a></li><li><a href="/app/recipe-ledger/uk/contact/">Контакти</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Відповідальність</h1>
+<div class="note" role="note"><p><strong>Статус:</strong> спільні бібліотеки перебувають у розробці й ще не входять до випущеного застосунку. Ця сторінка описує, як вони працюватимуть.</p></div>
+<p>Хто за що відповідає, коли бібліотеку спільно використовують.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Таблиця відповідальності"><table>
+<thead><tr><th scope="col">Питання</th><th scope="col">Розробник</th><th scope="col">Адміністратор бібліотеки</th><th scope="col">Учасник</th></tr></thead>
+<tbody>
+<tr><th scope="row">Запускає сховище</th><td>Ні</td><td>Так, у власному проєкті Google Cloud</td><td>Ні</td></tr>
+<tr><th scope="row">Оплачує його</th><td>Ні</td><td>Так (для родини зазвичай $0)</td><td>Ні</td></tr>
+<tr><th scope="row">Може читати вміст</th><td>Ні</td><td>Так, як і будь-хто, хто керує цим проєктом</td><td>Так, бібліотеки, до яких належить</td></tr>
+<tr><th scope="row">Резервні копії</th><td>Немає; не бачить сховищ бібліотек</td><td>Сховище та резервний рядок із налаштування</td><td>Телефон зберігає повну копію; робіть власні резервні копії</td></tr>
+<tr><th scope="row">Запити на видалення</th><td>Не зберігає даних, не може видалити</td><td>Видаляє учасників і бібліотеки</td><td>Може видалити власні дані в застосунку</td></tr>
+<tr><th scope="row">Безпека облікового запису</th><td>Власних облікових записів розробника</td><td>Проєкт і їхній обліковий запис Google</td><td>Власний обліковий запис Google і телефон</td></tr>
+<tr><th scope="row">Оновлення сховища</th><td>Публікує серверний код та інструкцію з налаштування</td><td>Застосовує оновлення у своєму проєкті</td><td>Оновлює застосунок</td></tr>
+</tbody></table></div>
+<h2 id="trust">Діліться лише з людьми, яким довіряєте</h2>
+<div class="note" role="note"><p><strong>Діліться лише з людьми, яким довіряєте.</strong></p></div>
+<h3>Якщо ви приєднуєтеся до бібліотеки</h3>
+<p>Приєднуйтеся, лише якщо довіряєте адміністраторові бібліотеки. Сховище цієї бібліотеки (проєкт Google Cloud) належить йому. Рецепти, фото та імена там зашифровані, але ключ зберігається в тому ж проєкті, тож адміністратор може прочитати все: рецепти, фото, імена учасників і хто що змінив. Щоб підтвердити, що це ви, ваш вхід через Google (з поштою, ім’ям і фото) передається до цього сховища; стандартне налаштування зберігає лише випадковий ідентифікатор. Розробник Recipe Ledger не має до нього доступу й не відповідає за нього.</p>
+<h3>Якщо ви створюєте бібліотеку</h3>
+<p>Сховище цієї бібліотеки належатиме вам. Воно працює у вашому проєкті Google Cloud, і рахунки надходять вам (для родини зазвичай $0). Ви бачите все, що додають учасники, і відповідаєте за безпеку проєкту та свого облікового запису Google — увімкніть двоетапну перевірку й збережіть резервний рядок із налаштування. Розробник Recipe Ledger не має доступу й не зможе його відновити.</p>
+<h2 id="disclaimer">Застереження</h2>
+<p>Recipe Ledger надається «як є», без жодних гарантій. Спільна бібліотека зберігається в проєкті Firebase, який створює, оплачує й контролює її адміністратор. Адміністратор відповідає за це сховище, його безпеку, витрати та за те, хто має доступ. Розробник не запускає, не бачить і не резервує жодних сховищ бібліотек та не відповідає за втрату, розкриття, витрати чи збої в них. Телефон кожного учасника зберігає повну копію; робіть власні резервні копії.</p>
+<p>Див. також <a href="/app/recipe-ledger/uk/terms/">Умови</a> і <a href="/app/recipe-ledger/uk/privacy/">Політику конфіденційності</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+&copy; 2026 Ekrosrb &middot; <a href="mailto:support@ekros.org">support@ekros.org</a> &middot; <a href="/app/recipe-ledger/responsibility/" hreflang="en" lang="en">EN</a> <span aria-current="true">UK</span>
+</div></footer>
+</body>
+</html>

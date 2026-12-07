@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsibility &middot; Recipe Ledger</title>
+<meta name="description" content="Who is responsible for what in a Recipe Ledger shared library: developer, library admin, member.">
+<link rel="alternate" hreflang="uk" href="https://ekros.org/app/recipe-ledger/uk/responsibility/">
+<link rel="alternate" hreflang="en" href="https://ekros.org/app/recipe-ledger/responsibility/">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<div class="top"><a class="brand" href="/app/recipe-ledger/">Recipe Ledger</a><span class="lang" aria-label="Language"><span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/responsibility/" hreflang="uk" lang="uk">UK</a></span></div>
+<nav aria-label="Main"><ul><li><a href="/app/recipe-ledger/">Home</a></li><li><a href="/app/recipe-ledger/privacy/">Privacy</a></li><li><a href="/app/recipe-ledger/terms/">Terms</a></li><li><a href="/app/recipe-ledger/delete-data/">Delete data</a></li><li><a href="/app/recipe-ledger/responsibility/" aria-current="page">Responsibility</a></li><li><a href="/app/recipe-ledger/contact/">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Responsibility</h1>
+<div class="note" role="note"><p><strong>Status:</strong> Shared libraries are in development and not yet in the released app. This page describes how they will work.</p></div>
+<p>Who is responsible for what when a library is shared.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Responsibility table"><table>
+<thead><tr><th scope="col">Topic</th><th scope="col">Developer</th><th scope="col">Library admin</th><th scope="col">Member</th></tr></thead>
+<tbody>
+<tr><th scope="row">Runs the storage</th><td>No</td><td>Yes, in their own Google Cloud project</td><td>No</td></tr>
+<tr><th scope="row">Pays for it</th><td>No</td><td>Yes (usually $0 for a family)</td><td>No</td></tr>
+<tr><th scope="row">Can read the content</th><td>No</td><td>Yes, as can anyone who controls that project</td><td>Yes, the libraries they belong to</td></tr>
+<tr><th scope="row">Backups</th><td>None; does not see library storage</td><td>The storage and the setup backup string</td><td>Own phone holds a full copy; keep your own backups</td></tr>
+<tr><th scope="row">Deletion requests</th><td>Holds no data, cannot delete</td><td>Removes members, deletes libraries</td><td>Can delete own data in the app</td></tr>
+<tr><th scope="row">Security of the account</th><td>Of the developer's own accounts</td><td>The project and their Google account</td><td>Own Google account and phone</td></tr>
+<tr><th scope="row">Updates of the storage</th><td>Publishes the server code and setup guide</td><td>Applies updates to their project</td><td>Keeps the app updated</td></tr>
+</tbody></table></div>
+<h2 id="trust">Share only with people you trust</h2>
+<div class="note" role="note"><p><strong>Share only with people you trust.</strong></p></div>
+<h3>If you join a library</h3>
+<p>Join only if you trust the library admin. They own this library's storage (their Google Cloud project). Recipes, photos and names are encrypted there, but the key is kept in the same project, so the admin can read everything: recipes, photos, people's chosen names and who changed what. To confirm it's you, your Google sign-in (with your email, name and photo) goes to their storage; the standard setup keeps only a random-looking id. Recipe Ledger's developer has no access to it and isn't responsible for it.</p>
+<h3>If you create a library</h3>
+<p>You'll own this library's storage. It runs in your Google Cloud project and is billed to you (usually $0 for a family). You can read everything members add, and you're responsible for keeping the project and your Google account safe — turn on 2-Step Verification and keep the backup string from setup. Recipe Ledger's developer has no access and can't restore it.</p>
+<h2 id="disclaimer">Disclaimer</h2>
+<p>Recipe Ledger is provided "as is", without warranty. A shared library is stored in a Firebase project that its admin creates, pays for and controls. The admin is responsible for that storage, its security, its costs and who has access. The developer does not run, see or back up any library storage and is not responsible for loss, disclosure, costs or outages of it. Every member's phone keeps a full copy; keep your own backups.</p>
+<p>See also <a href="/app/recipe-ledger/terms/">Terms</a> and <a href="/app/recipe-ledger/privacy/">Privacy policy</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+&copy; 2026 Ekrosrb &middot; <a href="mailto:support@ekros.org">support@ekros.org</a> &middot; <span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/responsibility/" hreflang="uk" lang="uk">UK</a>
+</div></footer>
+</body>
+</html>
