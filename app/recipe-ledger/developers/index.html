@@ -66,30 +66,38 @@ For example <code>./setup.sh family-recipes-2817</code>. It asks:
 <li>Never paste it in an email, an issue or a chat. Nobody legitimate will ask for it.</li>
 </ul></li>
 </ol></div>
-<p>The first run takes 8 to 15 minutes. The script prints one line for each step. The end looks like this (shortened; the numbers and wording can differ):</p>
-<pre class="cmd" tabindex="0">Checks ................................ ok
-Project and billing ................... created, billing linked
-Infrastructure (terraform) ............ done
-Secrets ............................... made RL_KEK, RL_UID_KEY
-Rules, indexes, function .............. deployed
-Spend cap ............................. $5
-Creator code .......................... valid 7 days, works once
-Health check .......................... 0 failed
+<p>The first run takes about 5 to 15 minutes; a later run about 3. The script prints one line for each step. The end looks like this (shortened):</p>
+<pre class="cmd" tabindex="0">[1/10] Checks .................................... ok
+[2/10] Project and billing ....................... created, billing linked
+[3/10] Terraform state bucket .................... created gs://&lt;your-project-id&gt;-tfstate
+[4/10] Terraform 1.17.3 .......................... installed in ~/.local/bin
+[5/10] Infrastructure (terraform apply) .......... 28 added, 0 changed
+[6/10] Secrets ................................... made RL_KEK, RL_UID_KEY
+[7/10] Rules, indexes, function (firebase) ....... deployed
+[8/10] Old build images .......................... delete after 1 day
+[9/10] Creator code .............................. valid until &lt;date&gt;, works once
+[10/10] Health check .............................. 10 ok, 0 failed, 1 to do
 
-=== BACKUP STRING - shown once. Save it in your password manager now. ===
+=== BACKUP STRING &mdash; shown once. Save it in your password manager now. ===
 RLB1-...
-Fingerprints (safe to share): uid ... &middot; kek ...
 Type SAVED after you put the backup string in your password manager:
 
+Fingerprints (safe to share): uid ... &middot; kek ...
+
 === For the Recipe Ledger app ===
-(a QR code, then a link)</pre>
+(a QR code, then a link)
+
+=== One more step: spend cap (recommended) ===
+(five short steps in the Google Cloud console)</pre>
 <p>Keep the Cloud Shell tab open until you have scanned the QR in the app. The QR holds the project id, the region, a public key for the app and a one-time creator code. It holds no secret.</p>
 <p>If something fails, the script says what to do in one line. Running <code>./setup.sh</code> again is always safe: it only adds what is missing and never replaces your keys. Each run prints a new QR with a new creator code (valid for 7 days, works once).</p>
+
+<p><strong>Spend cap.</strong> Google lets you set the spend cap only in the console, so the script prints five short steps for it at the end. It takes a minute. Until it is set, the health check shows it as &ldquo;1 to do&rdquo;.</p>
 
 <h2 id="check">Check it yourself</h2>
 <p>In Cloud Shell:</p>
 <pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --check</pre>
-<p>It changes nothing. It should end with <code>0 failed</code>.</p>
+<p>It changes nothing. It should end with <code>11 ok, 0 failed</code> (or <code>10 ok, 0 failed, 1 to do</code> while the spend cap is not set).</p>
 <p>In the console (<a href="https://console.firebase.google.com">console.firebase.google.com</a>, your project):</p>
 <ul>
 <li><strong>Firestore &rsaquo; Data:</strong> a document <code>config/server</code>. Its two fingerprints match the ones setup printed.</li>
