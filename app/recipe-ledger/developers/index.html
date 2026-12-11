@@ -118,6 +118,7 @@ Type SAVED after you put the backup string in your password manager:
 <h2 id="remove">Remove everything</h2>
 <pre class="cmd" tabindex="0">./uninstall.sh &lt;your-project-id&gt;</pre>
 <p>It shows what goes and asks you to type the project id again. It deletes the project: every library, member, photo and key in it. It also deletes the budget. Phones keep their own copies. Google keeps the project for 30 days; until then <code>gcloud projects undelete &lt;your-project-id&gt;</code> brings it back. After that it is gone.</p>
+<p>Testing on a project you want to keep and reuse? Run <code>./uninstall.sh &lt;your-project-id&gt; --keep-project</code>. It removes the function, the database with all its data, the secrets and the budgets. It keeps the project, its billing link, the free APIs, the API key, the Android app and the service account, so <code>./setup.sh</code> can run again at once. It makes new secrets and a new backup string.</p>
 
 <h2 id="developer">What the developer can see</h2>
 <p>Nothing. The project is yours. The developer runs no server, has no access, and can't restore anything for you. You, as the owner, can read everything in it. See <a href="/app/recipe-ledger/responsibility/">who is responsible for what</a>.</p>
