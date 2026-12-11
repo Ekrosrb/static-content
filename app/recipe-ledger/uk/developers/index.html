@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Налаштування сховища бібліотеки &middot; Recipe Ledger</title>
+<meta name="description" content="Як одним скриптом налаштувати сховище для спільної бібліотеки Recipe Ledger у власному проєкті Google Cloud.">
+<link rel="alternate" hreflang="en" href="https://ekros.org/app/recipe-ledger/developers/">
+<link rel="alternate" hreflang="uk" href="https://ekros.org/app/recipe-ledger/uk/developers/">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="site"><div class="wrap">
+<div class="top"><a class="brand" href="/app/recipe-ledger/uk/">Recipe Ledger</a><span class="lang" aria-label="Мова"><a href="/app/recipe-ledger/developers/" hreflang="en" lang="en">EN</a> <span aria-current="true">UK</span></span></div>
+<nav aria-label="Основна навігація"><ul><li><a href="/app/recipe-ledger/uk/">Головна</a></li><li><a href="/app/recipe-ledger/uk/privacy/">Конфіденційність</a></li><li><a href="/app/recipe-ledger/uk/terms/">Умови</a></li><li><a href="/app/recipe-ledger/uk/delete-data/">Видалення даних</a></li><li><a href="/app/recipe-ledger/uk/responsibility/">Відповідальність</a></li><li><a href="/app/recipe-ledger/uk/contact/">Контакти</a></li><li><a href="/app/recipe-ledger/uk/developers/" aria-current="page">Розробникам</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Налаштування сховища бібліотеки</h1>
+<div class="note" role="note"><p><strong>Статус:</strong> у розробці. Спільні бібліотеки ще не входять до випущеного застосунку, і застосунок поки не може користуватися вашим сховищем. Скрипт і ця сторінка ще можуть змінитися.</p></div>
+<p>Спільна бібліотека зберігається в проєкті Google Cloud (Firebase), який належить вам і який оплачуєте ви. Ця сторінка показує, як створити такий проєкт одним скриптом. Програмувати не треба, лише копіювати й вставляти.</p>
+
+<h2 id="what">Що ви отримаєте</h2>
+<ul>
+<li>Проєкт Firebase з базою даних для бібліотек вашої родини.</li>
+<li>Одну невелику серверну функцію, через яку люди приєднуються, виходять і отримують ключі бібліотеки.</li>
+<li>Два секретні ключі в Google Secret Manager.</li>
+<li>Сповіщення про витрати та ліміт витрат на вашому платіжному акаунті.</li>
+<li>QR-код для застосунку Recipe Ledger.</li>
+</ul>
+
+<h2 id="cost">Скільки це коштує</h2>
+<p>Для родини приблизно <strong>$0 на місяць</strong>. Усе вкладається в безкоштовні обсяги Google. Платіжний акаунт із карткою Google усе одно потрібен.</p>
+<ul>
+<li><strong>Сповіщення про бюджет $1.</strong> Ви отримаєте лист на 50 %, 90 % і 100 %. Сповіщення не зупиняє витрат, тож читайте ці листи. Щоб указати іншу суму, запустіть <code>BUDGET_USD=3 ./setup.sh ...</code>.</li>
+<li><strong>Ліміт витрат $5.</strong> Якщо витрати за місяць коли-небудь дійдуть до $5, Google призупинить серверну функцію до кінця місяця. Локальна копія в кожного далі працює. Спільний доступ відновиться наступного місяця або коли ви зніміть ліміт. Google враховує витрати із затримкою, тож пауза може настати трохи пізніше. Щоб указати іншу суму, запустіть <code>SPEND_CAP_USD=10 ./setup.sh ...</code>. Щоб вимкнути ліміт, запустіть <code>SPEND_CAP_USD=0 ./setup.sh ...</code>.</li>
+<li>Ліміти витрат у Google наразі працюють у режимі попереднього перегляду. Якщо скрипт не зможе встановити ліміт, він виведе кроки для консолі, а <code>--check</code> повідомлятиме про це, доки ви не встановите ліміт.</li>
+<li><strong>Частина безкоштовних обсягів спільна</strong> для всіх проєктів на вашому платіжному акаунті (функції, збірки, секрети, файлове сховище). Якщо на тому самому акаунті є інші проєкти, вони використовують ті самі обсяги.</li>
+</ul>
+
+<h2 id="before">Перед початком</h2>
+<ul>
+<li>Обліковий запис Google. Увімкніть двоетапну перевірку.</li>
+<li>Платіжний акаунт: <a href="https://console.cloud.google.com/billing">console.cloud.google.com/billing</a></li>
+<li>Близько 15 хвилин.</li>
+</ul>
+
+<h2 id="setup">Налаштування</h2>
+<div class="steps"><ol>
+<li>Відкрийте <a href="https://shell.cloud.google.com">Cloud Shell</a> (термінал у браузері). Увійдіть. Якщо він просить «Authorize», натисніть Authorize.</li>
+<li>Скопіюйте скрипти:
+<pre class="cmd" tabindex="0">git clone --branch v0.4.0 https://github.com/Ekrosrb/recipes-ledger-library.git
+cd recipes-ledger-library</pre></li>
+<li>Запустіть налаштування з новим ідентифікатором проєкту (6&ndash;30 символів: малі латинські літери, цифри, дефіси):
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt;</pre>
+Наприклад, <code>./setup.sh family-recipes-2817</code>. Скрипт запитає:
+<ul>
+<li>чи створити проєкт: введіть <code>y</code>;</li>
+<li>який платіжний акаунт використати, лише якщо їх у вас кілька;</li>
+<li>регіон: натисніть Enter, щоб обрати <code>us-central1</code> (найдешевший). <strong>Пізніше його не можна змінити.</strong> У ЄС можна обрати <code>europe-west1</code>.</li>
+</ul></li>
+<li>Коли скрипт покаже <strong>резервний рядок</strong> (він починається з <code>RLB1-</code>), скопіюйте його в менеджер паролів. Потім введіть <code>SAVED</code>.
+<ul>
+<li>Його показано лише один раз.</li>
+<li>Без нього втрачений ключ не відновити.</li>
+<li>Ніколи не вставляйте його в лист, issue чи чат. Ніхто чесний його не попросить.</li>
+</ul></li>
+</ol></div>
+<p>Перший запуск триває від 8 до 15 хвилин. Скрипт виводить по одному рядку на кожен крок. Кінець виглядає приблизно так (скорочено; числа й формулювання можуть відрізнятися):</p>
+<pre class="cmd" tabindex="0">Checks ................................ ok
+Project and billing ................... created, billing linked
+Infrastructure (terraform) ............ done
+Secrets ............................... made RL_KEK, RL_UID_KEY
+Rules, indexes, function .............. deployed
+Spend cap ............................. $5
+Creator code .......................... valid 7 days, works once
+Health check .......................... 0 failed
+
+=== BACKUP STRING - shown once. Save it in your password manager now. ===
+RLB1-...
+Fingerprints (safe to share): uid ... &middot; kek ...
+Type SAVED after you put the backup string in your password manager:
+
+=== For the Recipe Ledger app ===
+(a QR code, then a link)</pre>
+<p>Не закривайте вкладку Cloud Shell, доки не відскануєте QR у застосунку. У QR є ідентифікатор проєкту, регіон, відкритий ключ для застосунку та одноразовий код створювача. Секретів там немає.</p>
+<p>Якщо щось піде не так, скрипт одним рядком підкаже, що робити. Повторний запуск <code>./setup.sh</code> завжди безпечний: він додає лише те, чого бракує, і ніколи не замінює ваші ключі. Кожен запуск виводить новий QR з новим кодом створювача (діє 7 днів, спрацьовує один раз).</p>
+
+<h2 id="check">Перевірте самі</h2>
+<p>У Cloud Shell:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --check</pre>
+<p>Нічого не змінює. Вивід має закінчуватися на <code>0 failed</code>.</p>
+<p>У консолі (<a href="https://console.firebase.google.com">console.firebase.google.com</a>, ваш проєкт):</p>
+<ul>
+<li><strong>Firestore &rsaquo; Data:</strong> документ <code>config/server</code>. Два відбитки в ньому збігаються з тими, що вивів скрипт.</li>
+<li><strong>Firestore &rsaquo; Rules:</strong> правила, що починаються словами «Recipe Ledger &middot; Firestore rules».</li>
+<li><strong>Functions:</strong> одна функція <code>rl</code> у вашому регіоні.</li>
+<li><strong>Project settings &rsaquo; Your apps:</strong> застосунок Android «Recipe Ledger».</li>
+<li><strong>Secret Manager</strong> (<a href="https://console.cloud.google.com/security/secret-manager">console.cloud.google.com/security/secret-manager</a>): <code>RL_KEK</code> і <code>RL_UID_KEY</code>, по одній версії.</li>
+<li><strong>Artifact Registry &rsaquo; gcf-artifacts:</strong> політика очищення, що видаляє образи старші за 1 день.</li>
+<li><strong>Billing &rsaquo; Budgets &amp; alerts:</strong> сповіщення про бюджет $1 і ліміт витрат $5 для проєкту.</li>
+<li><strong>Billing &rsaquo; Reports:</strong> $0.00 за кілька днів.</li>
+</ul>
+
+<h2 id="update">Оновлення</h2>
+<p>Коли вийде нова версія (на GitHub: Watch &rsaquo; Custom &rsaquo; Releases), запустіть у Cloud Shell:</p>
+<pre class="cmd" tabindex="0">cd recipes-ledger-library
+./update.sh &lt;your-project-id&gt; &lt;new-version&gt;</pre>
+<p>Наприклад, <code>./update.sh family-recipes-2817 v0.5.0</code>. Оновлення ніколи не чіпає ваші ключі. Якщо Cloud Shell видалив ваші файли (це стається після 120 днів без використання), клонуйте репозиторій знову (крок 2) і запустіть оновлення.</p>
+
+<h2 id="backup">Резервна копія та відновлення</h2>
+<p>Показати резервний рядок ще раз. Скрипт попросить спершу ввести ідентифікатор проєкту:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --backup</pre>
+<p>Повернути ключі в проєкт, той самий або новий. Коли скрипт попросить, вставте резервний рядок:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --restore</pre>
+<p>Учасники зберігають ту саму особу, а ключі бібліотек знову можна прочитати. Якщо в проєкті вже є інші ключі, скрипт зупиняється й нічого не змінює.</p>
+
+<h2 id="remove">Видалити все</h2>
+<pre class="cmd" tabindex="0">./uninstall.sh &lt;your-project-id&gt;</pre>
+<p>Скрипт покаже, що буде видалено, і попросить ще раз ввести ідентифікатор проєкту. Він видаляє проєкт: усі бібліотеки, учасників, фото й ключі в ньому. Бюджет теж видаляється. Телефони зберігають власні копії. Google зберігає проєкт 30 днів; доти команда <code>gcloud projects undelete &lt;your-project-id&gt;</code> його повертає. Потім він зникає назавжди.</p>
+
+<h2 id="developer">Що бачить розробник</h2>
+<p>Нічого. Проєкт ваш. Розробник не запускає сервера, не має доступу й не може нічого відновити за вас. Ви як власник можете прочитати в проєкті все. Див. <a href="/app/recipe-ledger/uk/responsibility/">хто за що відповідає</a>.</p>
+
+<h2 id="help">Допомога</h2>
+<ul>
+<li>Проблеми зі скриптом: <a href="https://github.com/Ekrosrb/recipes-ledger-library/issues">issues на GitHub</a>. Вставте вивід <code>--check</code> (секретів у ньому немає). Ніколи не вставляйте резервний рядок.</li>
+<li>Усе інше: <a href="mailto:support@ekros.org">support@ekros.org</a></li>
+<li>Скрипти й код сервера відкриті (Apache-2.0): <a href="https://github.com/Ekrosrb/recipes-ledger-library">github.com/Ekrosrb/recipes-ledger-library</a></li>
+</ul>
+<p>Див. також <a href="/app/recipe-ledger/uk/delete-data/">Видалення даних</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+&copy; 2026 Ekrosrb &middot; <a href="mailto:support@ekros.org">support@ekros.org</a> &middot; <a href="/app/recipe-ledger/developers/" hreflang="en" lang="en">EN</a> <span aria-current="true">UK</span>
+</div></footer>
+</body>
+</html>

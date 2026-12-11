@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up library storage &middot; Recipe Ledger</title>
+<meta name="description" content="How to set up storage for a Recipe Ledger shared library in your own Google Cloud project, with one script.">
+<link rel="alternate" hreflang="uk" href="https://ekros.org/app/recipe-ledger/uk/developers/">
+<link rel="alternate" hreflang="en" href="https://ekros.org/app/recipe-ledger/developers/">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<div class="top"><a class="brand" href="/app/recipe-ledger/">Recipe Ledger</a><span class="lang" aria-label="Language"><span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/developers/" hreflang="uk" lang="uk">UK</a></span></div>
+<nav aria-label="Main"><ul><li><a href="/app/recipe-ledger/">Home</a></li><li><a href="/app/recipe-ledger/privacy/">Privacy</a></li><li><a href="/app/recipe-ledger/terms/">Terms</a></li><li><a href="/app/recipe-ledger/delete-data/">Delete data</a></li><li><a href="/app/recipe-ledger/responsibility/">Responsibility</a></li><li><a href="/app/recipe-ledger/contact/">Contact</a></li><li><a href="/app/recipe-ledger/developers/" aria-current="page">Developers</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Set up library storage</h1>
+<div class="note" role="note"><p><strong>Status:</strong> in development. Shared libraries are not yet in the released app, and the app can't use your storage yet. The script and this page may still change.</p></div>
+<p>A shared library lives in a Google Cloud (Firebase) project that you own and pay for. This page shows how to create that project with one script. You need no programming, only copy and paste.</p>
+
+<h2 id="what">What you get</h2>
+<ul>
+<li>A Firebase project with a database for your family's libraries.</li>
+<li>One small server function that lets people join, leave and get the library keys.</li>
+<li>Two secret keys, kept in Google Secret Manager.</li>
+<li>A cost alert and a spend cap on your billing account.</li>
+<li>A QR code for the Recipe Ledger app.</li>
+</ul>
+
+<h2 id="cost">What it costs</h2>
+<p>About <strong>$0 a month</strong> for a family. All of it stays inside Google's free amounts. Google still needs a billing account with a card.</p>
+<ul>
+<li><strong>$1 budget alert.</strong> You get an email at 50 %, 90 % and 100 %. An alert does not stop spending, so read those emails. To use another amount, run <code>BUDGET_USD=3 ./setup.sh ...</code>.</li>
+<li><strong>$5 spend cap.</strong> If the cost for the month ever reaches $5, Google pauses the server function for the rest of the month. Everyone's local copy keeps working. Sharing starts again next month, or when you lift the cap. Google counts the cost with a delay, so the pause can come a little late. To use another amount, run <code>SPEND_CAP_USD=10 ./setup.sh ...</code>. To turn the cap off, run <code>SPEND_CAP_USD=0 ./setup.sh ...</code>.</li>
+<li>Spend caps are a Google feature in preview. If the script can't set the cap, it prints the steps for the console, and <code>--check</code> reports it until you do.</li>
+<li><strong>Some free amounts are shared</strong> by every project on your billing account (functions, builds, secrets, file storage). If you run other projects on the same account, they use the same allowance.</li>
+</ul>
+
+<h2 id="before">Before you start</h2>
+<ul>
+<li>A Google account. Turn on 2-Step Verification.</li>
+<li>A billing account: <a href="https://console.cloud.google.com/billing">console.cloud.google.com/billing</a></li>
+<li>About 15 minutes.</li>
+</ul>
+
+<h2 id="setup">Set it up</h2>
+<div class="steps"><ol>
+<li>Open <a href="https://shell.cloud.google.com">Cloud Shell</a> (a terminal in your browser). Sign in. If it asks to "Authorize", click Authorize.</li>
+<li>Copy the scripts:
+<pre class="cmd" tabindex="0">git clone --branch v0.4.0 https://github.com/Ekrosrb/recipes-ledger-library.git
+cd recipes-ledger-library</pre></li>
+<li>Run the setup with a new project id (6&ndash;30 characters: lower case letters, digits, dashes):
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt;</pre>
+For example <code>./setup.sh family-recipes-2817</code>. It asks:
+<ul>
+<li>whether to create the project: type <code>y</code>;</li>
+<li>which billing account, only if you have more than one;</li>
+<li>the region: press Enter for <code>us-central1</code> (cheapest). <strong>You can't change it later.</strong> In the EU you may prefer <code>europe-west1</code>.</li>
+</ul></li>
+<li>When it shows the <strong>backup string</strong> (it starts with <code>RLB1-</code>), copy it into your password manager. Then type <code>SAVED</code>.
+<ul>
+<li>It is shown only once.</li>
+<li>Without it, a lost key can't be brought back.</li>
+<li>Never paste it in an email, an issue or a chat. Nobody legitimate will ask for it.</li>
+</ul></li>
+</ol></div>
+<p>The first run takes 8 to 15 minutes. The script prints one line for each step. The end looks like this (shortened; the numbers and wording can differ):</p>
+<pre class="cmd" tabindex="0">Checks ................................ ok
+Project and billing ................... created, billing linked
+Infrastructure (terraform) ............ done
+Secrets ............................... made RL_KEK, RL_UID_KEY
+Rules, indexes, function .............. deployed
+Spend cap ............................. $5
+Creator code .......................... valid 7 days, works once
+Health check .......................... 0 failed
+
+=== BACKUP STRING - shown once. Save it in your password manager now. ===
+RLB1-...
+Fingerprints (safe to share): uid ... &middot; kek ...
+Type SAVED after you put the backup string in your password manager:
+
+=== For the Recipe Ledger app ===
+(a QR code, then a link)</pre>
+<p>Keep the Cloud Shell tab open until you have scanned the QR in the app. The QR holds the project id, the region, a public key for the app and a one-time creator code. It holds no secret.</p>
+<p>If something fails, the script says what to do in one line. Running <code>./setup.sh</code> again is always safe: it only adds what is missing and never replaces your keys. Each run prints a new QR with a new creator code (valid for 7 days, works once).</p>
+
+<h2 id="check">Check it yourself</h2>
+<p>In Cloud Shell:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --check</pre>
+<p>It changes nothing. It should end with <code>0 failed</code>.</p>
+<p>In the console (<a href="https://console.firebase.google.com">console.firebase.google.com</a>, your project):</p>
+<ul>
+<li><strong>Firestore &rsaquo; Data:</strong> a document <code>config/server</code>. Its two fingerprints match the ones setup printed.</li>
+<li><strong>Firestore &rsaquo; Rules:</strong> rules that start with "Recipe Ledger &middot; Firestore rules".</li>
+<li><strong>Functions:</strong> one function, <code>rl</code>, in your region.</li>
+<li><strong>Project settings &rsaquo; Your apps:</strong> an Android app "Recipe Ledger".</li>
+<li><strong>Secret Manager</strong> (<a href="https://console.cloud.google.com/security/secret-manager">console.cloud.google.com/security/secret-manager</a>): <code>RL_KEK</code> and <code>RL_UID_KEY</code>, one version each.</li>
+<li><strong>Artifact Registry &rsaquo; gcf-artifacts:</strong> a cleanup policy that deletes images older than 1 day.</li>
+<li><strong>Billing &rsaquo; Budgets &amp; alerts:</strong> a $1 budget alert and a $5 spend cap for the project.</li>
+<li><strong>Billing &rsaquo; Reports:</strong> $0.00 after a few days.</li>
+</ul>
+
+<h2 id="update">Update</h2>
+<p>When a new version comes out (on GitHub: Watch &rsaquo; Custom &rsaquo; Releases), run this in Cloud Shell:</p>
+<pre class="cmd" tabindex="0">cd recipes-ledger-library
+./update.sh &lt;your-project-id&gt; &lt;new-version&gt;</pre>
+<p>For example <code>./update.sh family-recipes-2817 v0.5.0</code>. An update never touches your keys. If Cloud Shell deleted your files (it does after 120 days without use), clone again (step 2) and run the update.</p>
+
+<h2 id="backup">Back up and restore</h2>
+<p>Show the backup string again. It asks you to type the project id first:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --backup</pre>
+<p>Bring the keys into a project, the same one or a new one. Paste the backup string when asked:</p>
+<pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --restore</pre>
+<p>Members keep the same identity and the library keys can be read again. If the project already has other keys, the script stops and changes nothing.</p>
+
+<h2 id="remove">Remove everything</h2>
+<pre class="cmd" tabindex="0">./uninstall.sh &lt;your-project-id&gt;</pre>
+<p>It shows what goes and asks you to type the project id again. It deletes the project: every library, member, photo and key in it. It also deletes the budget. Phones keep their own copies. Google keeps the project for 30 days; until then <code>gcloud projects undelete &lt;your-project-id&gt;</code> brings it back. After that it is gone.</p>
+
+<h2 id="developer">What the developer can see</h2>
+<p>Nothing. The project is yours. The developer runs no server, has no access, and can't restore anything for you. You, as the owner, can read everything in it. See <a href="/app/recipe-ledger/responsibility/">who is responsible for what</a>.</p>
+
+<h2 id="help">Help</h2>
+<ul>
+<li>Problems with the script: <a href="https://github.com/Ekrosrb/recipes-ledger-library/issues">issues on GitHub</a>. Paste the output of <code>--check</code> (it holds no secrets). Never paste the backup string.</li>
+<li>Everything else: <a href="mailto:support@ekros.org">support@ekros.org</a></li>
+<li>The scripts and the server code are open source (Apache-2.0): <a href="https://github.com/Ekrosrb/recipes-ledger-library">github.com/Ekrosrb/recipes-ledger-library</a></li>
+</ul>
+<p>See also <a href="/app/recipe-ledger/delete-data/">Delete your data</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+&copy; 2026 Ekrosrb &middot; <a href="mailto:support@ekros.org">support@ekros.org</a> &middot; <span aria-current="true">EN</span> <a href="/app/recipe-ledger/uk/developers/" hreflang="uk" lang="uk">UK</a>
+</div></footer>
+</body>
+</html>
