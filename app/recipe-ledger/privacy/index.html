@@ -17,51 +17,67 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Privacy policy</h1>
-<p class="meta">Recipe Ledger &middot; effective 7 December 2026</p>
-<div class="note" role="note"><p><strong>Status:</strong> Shared libraries are in development and not yet in the released app. This page describes how they will work.</p></div>
-<p>This policy covers the Android app <strong>Recipe Ledger</strong> and this website. The shared-library parts are marked below.</p>
+<p class="meta">Recipe Ledger &middot; effective DATE<!-- RELEASE: replace DATE with the 2.0 release day --></p>
+<p>This policy covers the Android app <strong>Recipe Ledger</strong> (version 2.0 and later) and this website.</p>
 <h2 id="summary">Summary</h2>
 <ul>
-<li>Personal use needs no account and no internet. The released app (1.4.0) has no internet permission and sends nothing anywhere.</li>
+<li>My library needs no account and no internet. Its recipes, ingredients, photos and settings stay on your phone, and the app sends them nowhere.</li>
 <li>No ads, no analytics, no tracking.</li>
-<li>Shared libraries are optional. Their data lives in a Firebase project run by the library admin, not by the developer.</li>
-<li>The developer has no servers, receives no data, and sells nothing.</li>
+<li>Shared libraries are optional. When you create or join one, the library and a pseudonymous id go to that library&rsquo;s storage: a Firebase project run by its storage owner, not by the developer.</li>
+<li>The developer has no servers, receives no library data and sells nothing. The developer gets only what you choose to send by email.</li>
 </ul>
 <h2 id="personal">Personal use (My library)</h2>
-<p>Your recipes, ingredients, photos and settings stay on your phone. The app has no account and does not send them anywhere. You can delete them in the app or by uninstalling it.</p>
+<p>Your recipes, ingredients, photos and settings stay on your phone. While you use only My library, the app connects to nothing on the internet. You can delete them in the app or by uninstalling it.</p>
 <h2 id="backup">Android backup</h2>
-<p>If you have Android backup turned on, Android's own backup (provided by Google) may include the app's database and settings. Cloud backup is used only when end-to-end encrypted backup is available; photos are included only in a device-to-device transfer. You control this in your Android settings. The developer does not receive these backups.</p>
+<p>If you have Android backup turned on, Android&rsquo;s own backup (provided by Google) may include My library&rsquo;s database, your settings and the list of your shared libraries (their names and the address of their storage). Cloud backup is used only when end-to-end encrypted backup is available; photos are included only in a device-to-device transfer. The recipes of shared libraries, their keys and the sign-in sessions are never in the backup. You control this in your Android settings. The developer does not receive these backups.</p>
 <h2 id="shared">Shared libraries</h2>
-<div class="note" role="note"><p><strong>Status:</strong> Shared libraries are in development and not yet in the released app. This section describes how they will work.</p></div>
-<p>A shared library is optional and off by default. It lets people share recipes and ingredients, with the roles admin, editor and viewer. Each library is stored in a Firebase (Google Cloud) project that the library admin creates, pays for (usually $0 for a family) and controls, using a public open-source setup guide. The developer runs no server and has no access to it.</p>
-<p>Every member's phone keeps a full copy of the library. Sync is started by the phone: it checks whether anything changed when the app opens. People join by a QR code from an admin.</p>
+<p>A shared library is optional and stays off until you create or join one. It lets people keep recipes and ingredients together, with the roles admin, editor and viewer. Each library is stored in a Firebase (Google Cloud) project that one person creates with the public setup guide, pays for (usually $0 for a family) and controls: the <strong>storage owner</strong>. One storage can hold several libraries. The developer runs no server and has no access to it.</p>
+<p>Every member&rsquo;s phone keeps a full copy of the library. The phone syncs when you open or return to the app, after you save, and when you pull down to refresh. People join with a QR code from an admin; it works once, for one person, for 60 minutes.</p>
+<p>Before anything is sent, the app shows what leaves the phone and who can read it. Nothing goes to the storage before you tap Continue.</p>
+<h2 id="check">Storage check</h2>
+<p>After you tap Continue, the app asks the storage whether it is set up correctly (versions, keys, sign-in, access rules). This sends your phone&rsquo;s IP address, and what the Firebase SDKs add (see <a href="#services">below</a>), to the storage owner&rsquo;s project. After you sign in, the app reads two test entries there. Nothing else is sent, and the results stay on your phone.</p>
 <h2 id="google">Google sign-in data</h2>
-<p>Google sign-in is used only to create, join or restore a library. Google puts your account id, email, name and photo in a signed token. The app sends that token only to the library admin's server (a function in the admin's project), never to the developer. The published server code checks the token and keeps only a pseudonymous id, derived from your Google account id with a secret key of that project. It drops your email, name and photo.</p>
+<p>Google sign-in is used only for shared libraries: to confirm it&rsquo;s you when you create or join a library, and when the storage asks you to sign in again. Google puts your account id, email address, name and profile photo link into a signed token. The app sends that token only to the library&rsquo;s storage (a function in the storage owner&rsquo;s project), never to the developer. The published server code checks the token and keeps only a pseudonymous id, made from your Google account id with a secret key of that project. It drops your email, name and photo.</p>
+<p>The sign-in request is bound to that one storage, so it can&rsquo;t be reused at another one.</p>
+<p>The storage&rsquo;s Firebase Authentication keeps only the pseudonymous id and when it was created and last signed in. It has no email or name.</p>
+<p>On your phone the app keeps no Google token, email or name. Google&rsquo;s Firebase SDK keeps the sign-in session for each storage in the app&rsquo;s private storage. It is not part of Android backup.</p>
 <p>The requested scopes are openid, email and profile. Nothing else is read from your Google account.</p>
-<p>The developer's own Google Cloud project only registers the app with Google for sign-in. The developer does not receive your token or any library data.</p>
-<p><strong>Use of Google user data is limited to signing in to a library, and Recipe Ledger's use and transfer of information received from Google APIs complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+<p>The developer&rsquo;s own Google Cloud project only registers the app with Google for sign-in. The developer does not receive your token or any library data.</p>
+<p><strong>Use of Google user data is limited to signing in to a library, and Recipe Ledger&rsquo;s use and transfer of information received from Google APIs complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
 <h2 id="storage">What library storage holds</h2>
 <ul>
-<li>In clear: the pseudonymous id, your role, device ids, change times and sizes.</li>
-<li>Encrypted on your phone before upload: recipes, ingredients, photos, the library name and the display name you choose.</li>
+<li>In clear: the pseudonymous id, your role and when you joined, device ids, change times and sizes, and for invites you make: the role, when it expires and a hash of its secret.</li>
+<li>Encrypted on your phone before upload: recipes, ingredients, photos, the library name and the name you choose to show.</li>
 </ul>
 <h2 id="encryption">Encryption and who can read it</h2>
-<p>Content is encrypted on your phone with AES-256-GCM using the library's key. The key is kept (wrapped) in the same project. So the library admin, and anyone who controls that project, can read everything. Someone who only gets the database (an export, a backup or a read-only account) cannot.</p>
-<p>Libraries are <strong>not</strong> end-to-end encrypted. Google also encrypts data at rest. Current members can read the library by design.</p>
+<p>Content is encrypted on your phone with AES-256-GCM using the library&rsquo;s key. The key is kept (wrapped) in the same project. So every member can read the library, and the storage owner, and anyone who controls that project, can read every library in it. Someone who only gets the database (an export, a backup or a read-only account) cannot.</p>
+<p>Libraries are <strong>not</strong> end-to-end encrypted. Google also encrypts data at rest.</p>
 <h2 id="services">Google services on the phone</h2>
-<p>Shared libraries use Google sign-in on the phone. Scanning a QR code inside the app (planned for later) will use the Google Play services code scanner (ML Kit), which may send diagnostics to Google. Personal use does not need either.</p>
+<p>Shared libraries use these Google parts on your phone. Personal use needs none of them.</p>
+<ul>
+<li><strong>Google sign-in</strong> (Credential Manager, Google Play services): when you sign in.</li>
+<li><strong>Code scanner</strong> (ML Kit, through Google Play services): when you scan a QR code. The picture stays on the phone. ML Kit sends Google diagnostics: device model and Android version, app name and version, a per-installation id, speed and error data. This can&rsquo;t be turned off, and it happens only when you scan. You can paste a link instead.</li>
+<li><strong>Firebase SDKs</strong> (Authentication, Cloud Firestore, Cloud Functions): only for the storages of your libraries, and they talk only to that storage&rsquo;s project. Google says they send your IP address, a per-installation id (Firebase installation ID), an id for notifications (FCM token) even though the app shows no notifications, and device and SDK versions. Google handles this data for the storage owner&rsquo;s project.</li>
+</ul>
+<h2 id="logs">Logs in the storage owner&rsquo;s project</h2>
+<p>The storage&rsquo;s function and Google Cloud keep logs. For each call they record the action, whether it worked, and the first 4 characters of your pseudonymous id and of the library id. Google&rsquo;s request logs also hold your IP address. Google keeps these logs for 30 days by default; the storage owner can change that. The developer never sees them.</p>
+<h2 id="play">Google Play</h2>
+<p>If you install the app from Google Play, Google Play shows the developer the number of installs, ratings and reviews, and crash and performance reports from phones whose owners agreed to share them with app developers. These reports hold the device model, Android version and app version, not your name, email or recipes.</p>
 <h2 id="developer">The developer</h2>
-<p>The developer (Ekrosrb) runs no servers for the app, uses no analytics, shows no ads, sells nothing and receives none of your data.</p>
+<p>The developer (Ekrosrb) runs no servers for the app, uses no analytics, shows no ads, sells nothing and receives no library data. The developer gets only what you send yourself, such as an email.</p>
+<h2 id="email">Email and reports</h2>
+<p>If you write to support@ekros.org, or use Report &rsaquo; Write to the developer in the app, the developer gets your email address and what you write. The report email holds the text you typed and the app version; your email app shows it before you send it. Mail to this address is forwarded by Cloudflare Email Routing to the developer&rsquo;s mailbox. Emails are used only to answer you and are deleted within 12 months, or sooner if you ask. &ldquo;Tell an admin&rdquo; sends a short text with an app you pick; it doesn&rsquo;t reach the developer.</p>
 <h2 id="website">This website</h2>
-<p>This site is static and hosted on GitHub Pages; DNS is at Cloudflare. It sets no cookies and runs no scripts or analytics. GitHub may log visitors' IP addresses for security and operation, as described in GitHub's privacy statement.</p>
+<p>This site is static and hosted on GitHub Pages; DNS is at Cloudflare. It sets no cookies and runs no scripts or analytics. GitHub may log visitors&rsquo; IP addresses for security and operation, as described in GitHub&rsquo;s privacy statement.</p>
 <p>The QR landing page keeps the part of a link after <code>#</code> on your device; browsers do not send it to the website.</p>
 <h2 id="retention">Retention and deletion</h2>
-<p>Personal data lives on your phone until you delete it. Shared-library data lives in the library admin's project until it is deleted there. The developer holds no data and cannot delete anything for you. How to delete it all: <a href="/app/recipe-ledger/delete-data/">Delete your data</a>.</p>
+<p>My library: on your phone until you delete it. Shared libraries: in the storage owner&rsquo;s project until you leave or are removed, the library is deleted, or the storage owner deletes the storage. Recipes and photos you added to a library with other members stay in it after you leave, without your name. Logs: 30 days by default. Emails: up to 12 months. The developer holds no library data and cannot delete anything in a storage. How to delete it all: <a href="/app/recipe-ledger/delete-data/">Delete your data</a>.</p>
 <h2 id="children">Children</h2>
 <p>Recipe Ledger is not directed at children under 13.</p>
 <h2 id="changes">Changes</h2>
-<p>Effective date: 7 December 2026. If this policy changes, the new version is published here and the date and the list below are updated.</p>
+<p>Effective date: DATE<!-- RELEASE: replace DATE with the 2.0 release day -->. If this policy changes, the new version is published here and the date and the list below are updated.</p>
 <ul>
+<li>DATE<!-- RELEASE: replace DATE with the 2.0 release day -->: shared libraries are released in version 2.0. Added: the storage check, what the code scanner and the Firebase SDKs send, logs in the storage owner&rsquo;s project, Google Play statistics, email and reports. &ldquo;Library admin&rdquo; became &ldquo;storage owner&rdquo; where it means the person who runs the storage.</li>
 <li>7 December 2026: first version.</li>
 </ul>
 <h2 id="contact">Contact</h2>
