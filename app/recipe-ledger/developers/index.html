@@ -22,7 +22,7 @@
 <h2 id="what">What you get</h2>
 <ul>
 <li>A Firebase project with a database for your family's libraries.</li>
-<li>One small server function that lets people sign in, join, leave and get the library keys.</li>
+<li>One small server function that lets people sign in, join, leave, find their libraries again (op <code>mine</code>) and get the library keys.</li>
 <li>Firebase Authentication, turned on only for the app&rsquo;s own sign-in. It keeps a random-looking id and sign-in times for each person; no email, no name.</li>
 <li>Two secret keys, kept in Google Secret Manager.</li>
 <li>A cost alert and a spend cap on your billing account.</li>
@@ -126,6 +126,7 @@ Fingerprints (safe to share): uid ... &middot; kek ...
 <p>Bring the keys into a project, the same one or a new one. Paste the backup string when asked:</p>
 <pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt; --restore</pre>
 <p>Members keep the same identity and the library keys can be read again. If the project already has other keys, the script stops and changes nothing.</p>
+<p>Lost phone, no backup: scan your setup code with Shared libraries &rsaquo; Restore my libraries.</p>
 
 <h2 id="remove">Remove everything</h2>
 <pre class="cmd" tabindex="0">./uninstall.sh &lt;your-project-id&gt;</pre>
