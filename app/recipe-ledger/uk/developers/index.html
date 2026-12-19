@@ -50,7 +50,7 @@
 <div class="steps"><ol>
 <li>Відкрийте <a href="https://shell.cloud.google.com">Cloud Shell</a> (термінал у браузері). Увійдіть. Якщо він просить «Authorize», натисніть Authorize.</li>
 <li>Скопіюйте скрипти:
-<pre class="cmd" tabindex="0">git clone --branch v0.5.0 https://github.com/Ekrosrb/recipes-ledger-library.git
+<pre class="cmd" tabindex="0">git clone --branch v1.0.0 https://github.com/Ekrosrb/recipes-ledger-library.git
 cd recipes-ledger-library</pre></li>
 <li>Запустіть налаштування з новим ідентифікатором проєкту (6&ndash;30 символів: малі латинські літери, цифри, дефіси):
 <pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt;</pre>
@@ -68,12 +68,12 @@ cd recipes-ledger-library</pre></li>
 </ul></li>
 </ol></div>
 <p>Перший запуск триває приблизно від 5 до 15 хвилин, наступні &mdash; близько 3. Скрипт виводить по одному рядку на кожен крок. Кінець виглядає приблизно так (скорочено):</p>
-<!-- RELEASE: replace the sample setup output below (the "28 added" Terraform count and the check line) with lines copied from a real 0.5.0 run -->
+<!-- RELEASE: replace the sample setup output below (the "29 added" Terraform count and the check line) with lines copied from a real 1.0.0 run -->
 <pre class="cmd" tabindex="0">[1/10] Checks .................................... ok
 [2/10] Project and billing ....................... created, billing linked
 [3/10] Terraform state bucket .................... created gs://&lt;your-project-id&gt;-tfstate
 [4/10] Terraform 1.17.3 .......................... installed in ~/.local/bin
-[5/10] Infrastructure (terraform apply) .......... 28 added, 0 changed
+[5/10] Infrastructure (terraform apply) .......... 29 added, 0 changed
 [6/10] Secrets ................................... made RL_KEK, RL_UID_KEY
 [7/10] Rules, indexes, function (firebase) ....... deployed
 [8/10] Old build images .......................... delete after 1 day
@@ -117,8 +117,8 @@ Fingerprints (safe to share): uid ... &middot; kek ...
 <p>Коли вийде нова версія (на GitHub: Watch &rsaquo; Custom &rsaquo; Releases), запустіть у Cloud Shell:</p>
 <pre class="cmd" tabindex="0">cd recipes-ledger-library
 ./update.sh &lt;your-project-id&gt; &lt;new-version&gt;</pre>
-<p>Наприклад, <code>./update.sh family-recipes-2817 v0.5.0</code>. Оновлення ніколи не чіпає ваші ключі. Якщо Cloud Shell видалив ваші файли (це стається після 120 днів без використання), клонуйте репозиторій знову (крок 2) і запустіть оновлення.</p>
-<p><strong>З 0.4.0 на 0.5.0:</strong> змінилася назва пакета застосунку. Після оновлення один раз запустіть <code>./setup.sh &lt;your-project-id&gt;</code> і відскануйте в застосунку новий QR. Версія 0.5.0 також вмикає Firebase Authentication (див. <a href="#cost">Скільки це коштує</a>).</p>
+<p>Наприклад, <code>./update.sh family-recipes-2817 v1.0.0</code>. Оновлення ніколи не чіпає ваші ключі. Якщо Cloud Shell видалив ваші файли (це стається після 120 днів без використання), клонуйте репозиторій знову (крок 2) і запустіть оновлення.</p>
+<p><strong>З 0.4.0 на 1.0.0:</strong> змінилася назва пакета застосунку. Після оновлення один раз запустіть <code>./setup.sh &lt;your-project-id&gt;</code> і відскануйте в застосунку новий QR. Версія 1.0.0 також вмикає Firebase Authentication (див. <a href="#cost">Скільки це коштує</a>).</p>
 
 <h2 id="backup">Резервна копія та відновлення</h2>
 <p>Показати резервний рядок ще раз. Скрипт попросить спершу ввести ідентифікатор проєкту:</p>
@@ -139,7 +139,7 @@ Fingerprints (safe to share): uid ... &middot; kek ...
 <h2 id="people">Люди та їхні дані</h2>
 <p>Що ваше сховище зберігає про кожну людину: випадковий на вигляд ідентифікатор (отриманий з ідентифікатора облікового запису Google за допомогою вашого секретного ключа), роль і час приєднання, ідентифікатори пристроїв і час змін, обране ім’я (зашифроване) та час входу в Authentication. Без пошти, без імені з Google, без фото.</p>
 <ul>
-<li><strong>Вилучено або вийшли:</strong> функція видаляє членство людини, її ім’я та запрошення, які вона створила, і створює новий ключ бібліотеки. Починаючи з 0.5.0, вона також видаляє запис входу, якщо людина не входить до іншої бібліотеки вашого сховища й не налаштовувала його. Відповідь <code>remove</code> і <code>meDelete {lib}</code> містить <code>account: "deleted"</code> або <code>"kept"</code>.</li>
+<li><strong>Вилучено або вийшли:</strong> функція видаляє членство людини, її ім’я та запрошення, які вона створила, і створює новий ключ бібліотеки. Починаючи з 1.0.0, вона також видаляє запис входу, якщо людина не входить до іншої бібліотеки вашого сховища й не налаштовувала його. Відповідь <code>remove</code> і <code>meDelete {lib}</code> містить <code>account: "deleted"</code> або <code>"kept"</code>.</li>
 <li><strong>«Видалити всі мої дані спільних бібліотек»</strong> у застосунку: людина покидає всі бібліотеки вашого сховища, а її дозвіл створювати бібліотеки та запис входу видаляються.</li>
 <li><strong>Видалення бібліотеки для всіх:</strong> записи входу учасників залишаються. Щоб видалити запис вручну: консоль Firebase &rsaquo; Authentication &rsaquo; Users.</li>
 <li><strong>Журнали:</strong> Cloud Logging типово зберігає журнали функції 30 днів. У них є дія, результат і перші 4 символи ідентифікатора людини та бібліотеки; журнали запитів Google містять ще й IP-адреси.</li>

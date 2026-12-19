@@ -47,7 +47,7 @@
 <h2 id="storage">What library storage holds</h2>
 <ul>
 <li>In clear: the pseudonymous id, your role and when you joined, device ids, change times and sizes, and for invites you make: the role, when it expires and a hash of its secret.</li>
-<li>Encrypted on your phone before upload: recipes, ingredients, photos, the library name and the name you choose to show.</li>
+<li>Encrypted on your phone before upload: recipes, ingredients, tags, photos, the library name and the name you choose to show.</li>
 </ul>
 <h2 id="encryption">Encryption and who can read it</h2>
 <p>Content is encrypted on your phone with AES-256-GCM using the library&rsquo;s key. The key is kept (wrapped) in the same project. So every member can read the library, and the storage owner, and anyone who controls that project, can read every library in it. Someone who only gets the database (an export, a backup or a read-only account) cannot. On your phone, the library keys are stored wrapped by a key in Android Keystore, which can&rsquo;t be copied off the phone, and are never in a backup.</p>

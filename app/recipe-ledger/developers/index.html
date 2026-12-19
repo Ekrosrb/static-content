@@ -50,7 +50,7 @@
 <div class="steps"><ol>
 <li>Open <a href="https://shell.cloud.google.com">Cloud Shell</a> (a terminal in your browser). Sign in. If it asks to "Authorize", click Authorize.</li>
 <li>Copy the scripts:
-<pre class="cmd" tabindex="0">git clone --branch v0.5.0 https://github.com/Ekrosrb/recipes-ledger-library.git
+<pre class="cmd" tabindex="0">git clone --branch v1.0.0 https://github.com/Ekrosrb/recipes-ledger-library.git
 cd recipes-ledger-library</pre></li>
 <li>Run the setup with a new project id (6&ndash;30 characters: lower case letters, digits, dashes):
 <pre class="cmd" tabindex="0">./setup.sh &lt;your-project-id&gt;</pre>
@@ -68,12 +68,12 @@ For example <code>./setup.sh family-recipes-2817</code>. It asks:
 </ul></li>
 </ol></div>
 <p>The first run takes about 5 to 15 minutes; a later run about 3. The script prints one line for each step. The end looks like this (shortened):</p>
-<!-- RELEASE: replace the sample setup output below (the "28 added" Terraform count and the check line) with lines copied from a real 0.5.0 run -->
+<!-- RELEASE: replace the sample setup output below (the "29 added" Terraform count and the check line) with lines copied from a real 1.0.0 run -->
 <pre class="cmd" tabindex="0">[1/10] Checks .................................... ok
 [2/10] Project and billing ....................... created, billing linked
 [3/10] Terraform state bucket .................... created gs://&lt;your-project-id&gt;-tfstate
 [4/10] Terraform 1.17.3 .......................... installed in ~/.local/bin
-[5/10] Infrastructure (terraform apply) .......... 28 added, 0 changed
+[5/10] Infrastructure (terraform apply) .......... 29 added, 0 changed
 [6/10] Secrets ................................... made RL_KEK, RL_UID_KEY
 [7/10] Rules, indexes, function (firebase) ....... deployed
 [8/10] Old build images .......................... delete after 1 day
@@ -117,8 +117,8 @@ Fingerprints (safe to share): uid ... &middot; kek ...
 <p>When a new version comes out (on GitHub: Watch &rsaquo; Custom &rsaquo; Releases), run this in Cloud Shell:</p>
 <pre class="cmd" tabindex="0">cd recipes-ledger-library
 ./update.sh &lt;your-project-id&gt; &lt;new-version&gt;</pre>
-<p>For example <code>./update.sh family-recipes-2817 v0.5.0</code>. An update never touches your keys. If Cloud Shell deleted your files (it does after 120 days without use), clone again (step 2) and run the update.</p>
-<p><strong>From 0.4.0 to 0.5.0:</strong> the app&rsquo;s package name changed. After the update, run <code>./setup.sh &lt;your-project-id&gt;</code> once and scan the new QR in the app. 0.5.0 also turns on Firebase Authentication (see <a href="#cost">What it costs</a>).</p>
+<p>For example <code>./update.sh family-recipes-2817 v1.0.0</code>. An update never touches your keys. If Cloud Shell deleted your files (it does after 120 days without use), clone again (step 2) and run the update.</p>
+<p><strong>From 0.4.0 to 1.0.0:</strong> the app&rsquo;s package name changed. After the update, run <code>./setup.sh &lt;your-project-id&gt;</code> once and scan the new QR in the app. 1.0.0 also turns on Firebase Authentication (see <a href="#cost">What it costs</a>).</p>
 
 <h2 id="backup">Back up and restore</h2>
 <p>Show the backup string again. It asks you to type the project id first:</p>
@@ -139,7 +139,7 @@ Fingerprints (safe to share): uid ... &middot; kek ...
 <h2 id="people">People and their data</h2>
 <p>What your storage keeps about each person: a random-looking id (made from their Google account id with your secret key), their role and when they joined, device ids and change times, the name they chose (encrypted), and sign-in times in Authentication. No email, no Google name, no photo.</p>
 <ul>
-<li><strong>Removed or left:</strong> the function deletes their membership, their name and invites they made, and makes a new library key. Since 0.5.0 it also deletes their sign-in record when they are in no other library of your storage and didn&rsquo;t set it up. The reply of <code>remove</code> and <code>meDelete {lib}</code> has <code>account: "deleted"</code> or <code>"kept"</code>.</li>
+<li><strong>Removed or left:</strong> the function deletes their membership, their name and invites they made, and makes a new library key. Since 1.0.0 it also deletes their sign-in record when they are in no other library of your storage and didn&rsquo;t set it up. The reply of <code>remove</code> and <code>meDelete {lib}</code> has <code>account: "deleted"</code> or <code>"kept"</code>.</li>
 <li><strong>Delete all</strong> in the app: the person leaves every library in your storage, and their permission to create libraries and their sign-in record are deleted.</li>
 <li><strong>Delete a library for everyone:</strong> the members&rsquo; sign-in records stay. To delete one by hand: Firebase console &rsaquo; Authentication &rsaquo; Users.</li>
 <li><strong>Logs:</strong> Cloud Logging keeps the function&rsquo;s logs for 30 days by default. They hold the action, the result and the first 4 characters of the person&rsquo;s id and of the library id; Google&rsquo;s request logs also hold IP addresses.</li>
