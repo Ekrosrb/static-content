@@ -17,7 +17,7 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Privacy policy</h1>
-<p class="meta">Recipe Ledger &middot; effective 19 December 2026</p>
+<p class="meta">Recipe Ledger &middot; effective 22 December 2026</p>
 <p>This policy covers the Android app <strong>Recipe Ledger</strong> (version 2.0 and later) and this website.</p>
 <h2 id="summary">Summary</h2>
 <ul>
@@ -27,7 +27,7 @@
 <li>The developer has no servers, receives no library data and sells nothing. The developer gets only what you choose to send by email.</li>
 </ul>
 <h2 id="personal">Personal use (My library)</h2>
-<p>Your recipes, ingredients, photos and settings stay on your phone. While you use only My library, the app connects to nothing on the internet. You can delete them in the app or by uninstalling it.</p>
+<p>Your recipes, ingredients, photos and settings stay on your phone. While you use only My library, the app contacts only Google Play, to check for a newer version (see <a href="#play">below</a>). You can delete them in the app or by uninstalling it.</p>
 <h2 id="backup">Android backup</h2>
 <p>If you have Android backup turned on, Android&rsquo;s own backup (provided by Google) may include My library&rsquo;s database, your settings and the list of your shared libraries (their names and the address of their storage). Cloud backup is used only when end-to-end encrypted backup is available; photos are included only in a device-to-device transfer. The recipes of shared libraries, their keys and the sign-in sessions are never in the backup. You control this in your Android settings. The developer does not receive these backups. After you install the app again, it shows these libraries as &ldquo;Sign in to restore&rdquo;. Nothing is sent until you tap it.</p>
 <h2 id="shared">Shared libraries</h2>
@@ -53,7 +53,7 @@
 <p>Content is encrypted on your phone with AES-256-GCM using the library&rsquo;s key. The key is kept (wrapped) in the same project. So every member can read the library, and the storage owner, and anyone who controls that project, can read every library in it. Someone who only gets the database (an export, a backup or a read-only account) cannot. On your phone, the library keys are stored wrapped by a key in Android Keystore, which can&rsquo;t be copied off the phone, and are never in a backup.</p>
 <p>Libraries are <strong>not</strong> end-to-end encrypted. Google also encrypts data at rest.</p>
 <h2 id="services">Google services on the phone</h2>
-<p>Shared libraries use these Google parts on your phone. Personal use needs none of them.</p>
+<p>Shared libraries use these Google parts on your phone. Personal use needs none of them; it only checks for updates through <a href="#play">Google Play</a>.</p>
 <ul>
 <li><strong>Google sign-in</strong> (Credential Manager, Google Play services): when you sign in.</li>
 <li><strong>Code scanner</strong> (ML Kit, through Google Play services): when you scan a QR code. The picture stays on the phone. ML Kit sends Google diagnostics: device model and Android version, app name and version, a per-installation id, speed and error data. This can&rsquo;t be turned off, and it happens only when you scan. You can paste a link instead.</li>
@@ -62,6 +62,7 @@
 <h2 id="logs">Logs in the storage owner&rsquo;s project</h2>
 <p>The storage&rsquo;s function and Google Cloud keep logs. For each call they record the action, whether it worked, and the first 4 characters of your pseudonymous id and of the library id. Google&rsquo;s request logs also hold your IP address. Google keeps these logs for 30 days by default; the storage owner can change that. The developer never sees them.</p>
 <h2 id="play">Google Play</h2>
+<p>From version 2.3.0, when you open the app or return to it, it asks Google Play whether a newer version is available. Google Play receives the app version, the list of its installed modules and basic device information for this.</p>
 <p>If you install the app from Google Play, Google Play shows the developer the number of installs, ratings and reviews, and crash and performance reports from phones whose owners agreed to share them with app developers. These reports hold the device model, Android version and app version, not your name, email or recipes.</p>
 <h2 id="developer">The developer</h2>
 <p>The developer (Ekrosrb) runs no servers for the app, uses no analytics, shows no ads, sells nothing and receives no library data. The developer gets only what you send yourself, such as an email.</p>
@@ -75,8 +76,9 @@
 <h2 id="children">Children</h2>
 <p>Recipe Ledger is not directed at children under 13.</p>
 <h2 id="changes">Changes</h2>
-<p>Effective date: 19 December 2026. If this policy changes, the new version is published here and the date and the list below are updated.</p>
+<p>Effective date: 22 December 2026. If this policy changes, the new version is published here and the date and the list below are updated.</p>
 <ul>
+<li>22 December 2026: added the update check through Google Play. It runs for everyone from version 2.3.0.</li>
 <li>19 December 2026: shared libraries are released in version 2.0. Added: the storage check, what the code scanner and the Firebase SDKs send, logs in the storage owner&rsquo;s project, Google Play statistics, email and reports. &ldquo;Library admin&rdquo; became &ldquo;storage owner&rdquo; where it means the person who runs the storage.</li>
 <li>7 December 2026: first version.</li>
 </ul>
